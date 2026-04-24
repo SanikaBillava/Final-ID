@@ -1,0 +1,194 @@
+{
+  "databaseSchema": {
+    "tables": {
+      "admins": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "email": {
+            "type": "VARCHAR(255)",
+            "required": true,
+            "unique": true
+          },
+          "mobile": {
+            "type": "VARCHAR(20)",
+            "required": true
+          },
+          "password": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "school_name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "school_logo": {
+            "type": "TEXT",
+            "required": false
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "email"
+        ]
+      },
+      "school_configs": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "admin_id": {
+            "type": "UUID",
+            "foreignKey": "admins.id",
+            "required": true
+          },
+          "selected_fields": {
+            "type": "JSONB",
+            "required": true
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "admin_id"
+        ]
+      },
+      "students": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "admin_id": {
+            "type": "UUID",
+            "foreignKey": "admins.id",
+            "required": true
+          },
+          "batch_id": {
+            "type": "UUID",
+            "required": true
+          },
+          "student_name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "student_photo": {
+            "type": "TEXT",
+            "required": true
+          },
+          "custom_data": {
+            "type": "JSONB",
+            "required": false
+          },
+          "is_complete": {
+            "type": "BOOLEAN",
+            "default": false
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          },
+          "updated_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        },
+        "indexes": [
+          "admin_id",
+          "batch_id"
+        ]
+      },
+      "batches": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "admin_id": {
+            "type": "UUID",
+            "foreignKey": "admins.id",
+            "required": true
+          },
+          "is_locked": {
+            "type": "BOOLEAN",
+            "default": false
+          },
+          "student_count": {
+            "type": "INTEGER",
+            "default": 0
+          },
+          "created_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          },
+          "locked_at": {
+            "type": "TIMESTAMP",
+            "required": false
+          }
+        },
+        "indexes": [
+          "admin_id",
+          "is_locked"
+        ]
+      },
+      "settings": {
+        "fields": {
+          "id": {
+            "type": "UUID",
+            "primaryKey": true,
+            "autoGenerate": true
+          },
+          "site_name": {
+            "type": "VARCHAR(255)",
+            "required": true
+          },
+          "site_logo": {
+            "type": "TEXT",
+            "required": false
+          },
+          "contact_email": {
+            "type": "VARCHAR(255)",
+            "required": false
+          },
+          "contact_phone": {
+            "type": "VARCHAR(20)",
+            "required": false
+          },
+          "address": {
+            "type": "TEXT",
+            "required": false
+          },
+          "updated_at": {
+            "type": "TIMESTAMP",
+            "default": "CURRENT_TIMESTAMP"
+          }
+        }
+      }
+    },
+    "apiResources": [
+      "admins",
+      "school_configs",
+      "students",
+      "batches",
+      "settings"
+    ]
+  },
+  "projectId": "ee44fc1a-bdce-4eb1-8e69-32714380e4a5",
+  "savedAt": "2026-04-16T18:13:58.004Z"
+}

@@ -1,0 +1,1 @@
+import React from'react';import{AlertCircle}from'lucide-react';export default function ErrorMessage({message}){return(<div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg flex items-start space-x-2"><AlertCircle className="w-5 h-5 mt-0.5 flex-shrink-0"/><p className="text-sm">{message}</p></div>);}
